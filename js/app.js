@@ -104,9 +104,13 @@ function foot() {
 async function boot() {
   const tl = $('#timeline');
   let A;
+  const models = fetch('data/models.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
   try { const r = await fetch('data/archive.json'); if (!r.ok) throw r.status; A = await r.json(); }
   catch { tl.innerHTML = '<p class="loading">The archive could not be loaded. Reload the page to try again.</p>'; return; }
   S.I = A.images; S.E = A.entries; S.E.forEach(e => S.id.set(e.id, e));
+  // Entries that cover several models, such as iPhone 15 Pro and Pro Max, split into one choice each for Compare.
+  const B = await models;
+  S.P = S.E.filter(e => e.k === 'product').flatMap(e => B[e.id] ? B[e.id].map((m, i) => { const o = { ...e, ...m, id: `${e.id}~${i}`, of: e.id }; S.id.set(o.id, o); return o; }) : [e]);
   S.years = [...new Set(S.E.map(yr))].sort();
   tl.innerHTML = ERAS.map(r => `<section class="era" data-era="${r.n}" aria-labelledby="era-${r.n}-t">${r.n === 7 ? wall() : ''}${seam(r.n)}${opener(r, openPic)}${S.years.filter(y => eraOf(y) === r.n).map(year).join('')}</section>`).join('');
   hero(); foot();

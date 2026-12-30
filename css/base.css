@@ -291,6 +291,7 @@ p{text-wrap:pretty}
 .compare[open]{display:block;overflow-y:auto}
 .cm-in{max-width:1240px;margin:0 auto;padding:64px 24px 80px}
 .compare h1{font-size:clamp(34px,5vw,64px);letter-spacing:-.04em;line-height:1}
+.cm-sub{margin-top:8px;font-size:17px;color:#6d6b66}
 .cm-fam{display:flex;gap:8px;overflow-x:auto;margin:22px -24px 0;padding:0 24px 6px;scrollbar-width:none}
 .cm-fam button{flex:none;min-height:44px;padding:0 16px;border:1px solid #c9c7c1;border-radius:22px;font-size:15px}
 .cm-fam button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
@@ -385,7 +386,7 @@ p{text-wrap:pretty}
   .foot-in{grid-template-columns:1fr}
   .creds{columns:1}
   .search{margin-top:8px}
-  .cm-in{padding-inline:16px}
+  .cm-in{padding-inline:16px}.cm-fam{margin-inline:-16px;padding-inline:16px}
   .cm-grid{gap:0 14px}
   .cm-im{height:190px}.cm-im img{max-height:160px}
   .cm-row p{font-size:15px}
